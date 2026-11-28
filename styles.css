@@ -38,8 +38,8 @@ nav{display:none;gap:26px;font-size:12px;letter-spacing:.14em;text-transform:upp
 nav a{text-decoration:none;padding:12px 0;white-space:nowrap}
 nav a:hover{color:var(--wine)}
 .lang{display:flex;border:1px solid rgba(91,19,34,.25);border-radius:99px;overflow:hidden}
-.lang button{border:0;background:none;font:700 11px var(--sans);letter-spacing:.1em;min-height:40px;padding:0 12px;color:var(--muted);cursor:pointer}
-.lang button[aria-pressed=true]{background:var(--wine);color:var(--paper)}
+.lang button,.lang a{display:inline-flex;align-items:center;border:0;background:none;font:700 11px var(--sans);letter-spacing:.1em;min-height:40px;padding:0 12px;color:var(--muted);cursor:pointer;text-decoration:none}
+.lang button[aria-pressed=true],.lang a[aria-current=page]{background:var(--wine);color:var(--paper)}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:99px;font:800 12.5px var(--sans);letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1.5px solid var(--wine);color:var(--wine);background:transparent;transition:background-color .2s,color .2s,border-color .2s;cursor:pointer}
@@ -78,9 +78,9 @@ nav a:hover{color:var(--wine)}
 .hero-grid{display:grid;gap:28px}
 .hero-grid .ph{order:2}
 .hero .ph{aspect-ratio:4/5}
-.hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(44px,13vw,92px);letter-spacing:.12em;color:var(--wine);line-height:.95}
-.hero h1 span{display:block;font-family:var(--sans);font-weight:700;font-size:.17em;letter-spacing:.62em;margin-top:.9em;color:var(--ink)}
-.hero .sub{font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px;margin:22px 0 10px}
+.hero .brand{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(44px,13vw,92px);letter-spacing:.12em;color:var(--wine);line-height:.95;text-transform:uppercase}
+.hero .brand span{display:block;font-family:var(--sans);font-weight:700;font-size:.17em;letter-spacing:.62em;margin-top:.9em;color:var(--ink)}
+.hero .sub{font-family:var(--sans);font-weight:800;text-transform:uppercase;letter-spacing:.1em;font-size:13px;line-height:1.5;color:var(--ink);margin:22px 0 10px}
 .hero .lead{color:var(--muted);margin-bottom:26px}
 
 /* about */
@@ -255,7 +255,7 @@ footer a,footer button{all:unset;display:inline-block;padding:10px 0;cursor:poin
 @media(min-width:980px){nav{display:flex}}
 @media(min-width:1100px){.rev{columns:3}}
 @media(min-width:1100px){.cards{grid-template-columns:1fr 1fr;gap:28px 48px}.card{grid-template-columns:200px 1fr}}
-@media(max-width:359px){.logo{font-size:19px;letter-spacing:.2em}.lang{flex:none}.lang button{padding:0 9px}.card{grid-template-columns:1fr}.card .ph{max-width:240px}}
+@media(max-width:359px){.logo{font-size:19px;letter-spacing:.2em}.lang{flex:none}.lang button,.lang a{padding:0 9px}.card{grid-template-columns:1fr}.card .ph{max-width:240px}}
 
 /* starter kit */
 .kit{display:grid;gap:22px;margin:0 0 28px;padding:20px;border:1px solid var(--sand);border-radius:4px}

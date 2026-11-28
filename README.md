@@ -1,12 +1,20 @@
 # Annora Permanent — сайт
 
-Одностраничный сайт (DE / UK / EN), статика без сборки: `index.html`, `impressum.html`, `datenschutz.html`, `styles.css`, `app.js`, `img/`, `fonts/`.
+Одностраничный сайт на трёх языках, у каждого свой адрес: `/` — DE, `/uk/` — UA, `/en/` — EN. Файлы: `index.html`, `uk/index.html`, `en/index.html`, `impressum.html`, `datenschutz.html`, `styles.css`, `app.js`, `img/`, `fonts/`.
 
 ## Как править
 - Тексты на трёх языках — объект `T` в `app.js`; цены, программа курса, отзывы — там же.
-- Ссылки на Instagram/WhatsApp/Facebook и ID тегов Google — объект `CONFIG` в начале `app.js`.
-- Картинки — `img/*.webp` (карточки услуг 600×800, галерея 720×900). При замене меняйте `?v=` в `app.js` и `index.html`, чтобы браузеры не держали старые.
+- Ссылки на Instagram/WhatsApp/Facebook/Telegram, акция и ID тегов Google — объект `CONFIG` в начале `app.js`.
+- Разметку страницы править в `index.html` (немецкая версия = шаблон для всех языков); `uk/index.html` и `en/index.html` руками не править — они собираются.
+- Title и description для поиска, микроразметка (BeautySalon) — в `tools/prerender.py` (`PAGES`, `seo_head`).
+- Картинки — `img/*.webp` (карточки услуг 600×800, галерея 720×900), превью для мессенджеров — `img/og.jpg` 1200×630. При замене меняйте `?v=` в `app.js` и `index.html`, чтобы браузеры не держали старые.
 - Локально: `python3 -m http.server 4173` в этой папке.
+
+## SEO-сборка (после любых правок текстов или разметки)
+```
+python3 tools/prerender.py
+```
+Скрипт открывает страницу в Google Chrome без окна для каждого языка и сохраняет её уже с текстами внутри HTML, плюс title, description, canonical, hreflang, Open Graph и JSON-LD. Так поисковики видят тексты сразу, без выполнения JS. Если забыть запустить — посетители всё равно увидят новые тексты (их подставляет `app.js`), но в поиске останется старый снимок. Повторный запуск без правок файлы не меняет.
 
 ## Публикация
 GitHub Pages: ветка `main`, корень. Любой `git push` в `main` обновляет сайт за 1–2 минуты. Заголовки из `_headers` GitHub Pages не применяет (они нужны, если сайт переедет на Netlify/Cloudflare); защита держится на CSP в `<meta>`.

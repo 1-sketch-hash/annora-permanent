@@ -168,6 +168,8 @@ const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},
 const $ = (s,r=document)=>r.querySelector(s), $$ = (s,r=document)=>[...r.querySelectorAll(s)];
 const esc = s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let lang = "de";
+/* страница языка: / (de), /uk/, /en/ — у вложенных страниц <html data-base="../"> */
+const BASE = document.documentElement.dataset.base || "";
 const SVC = ["brows","lips","lashline","liner","correction","removal"];
 const SVC_D = [[600,800],[600,800],[600,800],[600,800],[600,800],[600,800]];
 const GAL = [1,2,3,4,5,6,7,8];
@@ -308,7 +310,7 @@ function render(){
   $$("[data-i18n]").forEach(el=>{ el.textContent=el.dataset.i18n.split(".").reduce((o,k)=>o&&o[k],t)||""; });
   $("#facts").innerHTML=t.about.facts.map(f=>`<li><b>${esc(f[0])}</b>${esc(f[1])}</li>`).join("");
   const rows=r=>`<ul class="rows">${r.map(x=>`<li><span>${esc(x[0])}</span><b>${esc(x[1])}</b></li>`).join("")}</ul>`;
-  $("#cards").innerHTML=t.services.items.map((s,i)=>`<article class="card"><div class="ph photo"><img src="img/svc-${SVC[i]}.webp?v=20261117d" width="${SVC_D[i][0]}" height="${SVC_D[i][1]}" alt="${esc(t.alt.svc[i]||"")}" loading="lazy" decoding="async"></div><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${rows(s[2])}</div></article>`).join("");
+  $("#cards").innerHTML=t.services.items.map((s,i)=>`<article class="card"><div class="ph photo"><img src="${BASE}img/svc-${SVC[i]}.webp?v=20261117d" width="${SVC_D[i][0]}" height="${SVC_D[i][1]}" alt="${esc(t.alt.svc[i]||"")}" loading="lazy" decoding="async"></div><div><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${rows(s[2])}</div></article>`).join("");
   $("#formats").innerHTML=t.training.items.map(s=>`<div class="format"><h3>${esc(s[0])}</h3><p>${esc(s[1])}</p>${rows(s[2])}</div>`).join("");
   $("#prog").innerHTML=t.training.prog.map(x=>`<div class="format"><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("");
   $("#remMods").innerHTML=t.remover.mods.map(m=>`<li><h4>${esc(m[0])}</h4><p>${esc(m[1])}</p></li>`).join("");
@@ -321,18 +323,18 @@ function render(){
   $("#models").innerHTML=rows(t.training.models);
   $("#adv").innerHTML=t.adv.items.map(s=>`<li>${esc(s)}</li>`).join("");
   $("#rev").innerHTML=t.rev.items.map(r=>`<blockquote><p>${esc(r[0])}</p><cite>${esc(r[1])}</cite></blockquote>`).join("");
-  $$(".lang button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===lang));
+  $$(".lang a").forEach(a=>{ if(a.dataset.lang===lang) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   $$(".ph[data-ph]").forEach(e=>{ e.dataset.label=t.ph[e.dataset.ph]+(e.dataset.n?" "+e.dataset.n:""); });
   $$("img[data-alt]").forEach(i=>{ i.alt=(t.alt[i.dataset.alt]||"")+(i.dataset.n?" "+i.dataset.n:""); });
   $$("#gallery button").forEach(b=>b.setAttribute("aria-label",b.firstElementChild.dataset.label));
   wireLinks();
   renderPromo();
 }
-function setLang(l){ if(!LANGS.includes(l)) return; lang=l; store.set("lang",l); render(); }
-$$(".lang button").forEach(b=>{ b.onclick=()=>setLang(b.dataset.lang); });
+/* переключатель языка — обычные ссылки на страницы языков; выбор запоминаем */
+$$(".lang a").forEach(a=>a.addEventListener("click",()=>store.set("lang",a.dataset.lang)));
 
 /* ---------- галерея + увеличение ---------- */
-$("#gallery").innerHTML=GAL.map(n=>`<button type="button"><div class="ph photo" data-ph="work" data-n="${n}"><img src="img/g${n}.webp?v=20261115" width="720" height="900" alt="" data-alt="work" data-n="${n}" loading="lazy" decoding="async"></div></button>`).join("");
+$("#gallery").innerHTML=GAL.map(n=>`<button type="button"><div class="ph photo" data-ph="work" data-n="${n}"><img src="${BASE}img/g${n}.webp?v=20261115" width="720" height="900" alt="" data-alt="work" data-n="${n}" loading="lazy" decoding="async"></div></button>`).join("");
 const lb=$("#lightbox"), lbClose=$(".x",lb);
 let lastFocus=null;
 function closeLb(){ if(!lb.classList.contains("open")) return; lb.classList.remove("open"); document.body.classList.remove("lock"); if(lastFocus) lastFocus.focus(); }
@@ -351,7 +353,10 @@ document.addEventListener("keydown",e=>{
 });
 
 $("#year").textContent=new Date().getFullYear();
-const saved=store.get("lang"), br=(navigator.language||"de").slice(0,2).toLowerCase();
-lang = LANGS.includes(saved) ? saved : (br==="uk"||br==="ru") ? "uk" : br==="en" ? "en" : "de";
+const qs=new URLSearchParams(location.search), qLang=qs.get("lang"), pageLang=LANGS.includes(document.documentElement.lang)?document.documentElement.lang:"de";
+lang = LANGS.includes(qLang) ? qLang : pageLang;
+/* посетитель раньше сам выбрал UA/EN и открыл главную — ведём на его язык (поисковики localStorage не хранят) */
+const savedLang=store.get("lang");
+if(!qLang && pageLang==="de" && (savedLang==="uk"||savedLang==="en")) location.replace(`/${savedLang}/${location.hash}`);
 render();
 $("#structure").addEventListener("toggle",e=>{ if(e.target.open) track("structure_open"); });
