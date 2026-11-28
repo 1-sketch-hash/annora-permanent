@@ -23,7 +23,6 @@ GitHub Pages: ветка `main`, корень. Любой `git push` в `main` �
 Сайт открыт для поиска: `noindex` снят с главной; Impressum и Datenschutz — `noindex, follow` (в поиске не нужны). Пометки «ENTWURF» и жёлтые `todo` убраны, хостинг в Datenschutz — GitHub Pages.
 
 Осталось доделать (сейчас не видно на сайте):
-- Impressum: USt-IdNr (§ 27a UStG) или указание на Kleinunternehmerregelung (§ 19 UStG); подтвердить членство в Handwerkskammer и Berufsbezeichnung.
 - Юридическая проверка Impressum и Datenschutz.
 - Google: принять AVV/DPA в Ads и Analytics; Analytics — срок хранения 2/14 мес., Google Signals выключены; в Ads проверить ремаркетинг/персонализацию.
 
