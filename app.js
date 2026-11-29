@@ -13,6 +13,7 @@ const CONFIG = {
     until: "2026-11-30T23:59:59+01:00",   // продлить — поменять дату (время Мюнхена)
     price: "100 €", oldPrice: "150 €"
   },
+  models: false,                   // блок «Modelle gesucht» в разделе обучения: true — показать (не забыть обновить даты курса в T.*.training.modelsTitle)
   gtmId: "GTM-KB9NSLTW",             // контейнер Google Tag Manager
   adsId: "AW-10978525985"            // Google Ads (gtag.js), грузится только после согласия
 };
@@ -33,7 +34,7 @@ de:{
     combo:"Bei zwei Zonen in einem Termin reduziert sich der Gesamtpreis um 50 €, bei drei Zonen um 100 €.",
     onreq:"Korrektur und Überdeckung von altem Permanent Make-up, Augenbrauen formen und färben, Wimpernlifting und -färben, Make-up und Beratung – Preis auf Anfrage.",
     items:[["Augenbrauen","Natürliche Form und Dichte, abgestimmt auf Ihre Gesichtszüge.",[["Permanent Make-up","300 €"]]],
-      ["Lippen","Frischer Farbton und ein sauberer Kontur, der Ihre natürliche Lippenform respektiert.",[["Lippen","300 €"],["Lippen 3D","350 €"]]],
+      ["Lippen","Frischer Farbton und eine saubere Kontur, die Ihre natürliche Lippenform respektiert.",[["Lippen","300 €"],["Lippen 3D","350 €"]]],
       ["Wimpernkranz","Feine Verdichtung am Wimpernrand für einen ausdrucksvollen Blick.",[["Wimpernkranz","200 €"],["Wimpernkranz mit Flügel","250 €"]]],
       ["Lidstrich","Vom klassischen Lidstrich bis zur weichen Schattierung.",[["Klassischer Lidstrich","300 €"],["Lidstrich „Winkel“","350 €"],["Lidstrich mit Schattierung","350 €"]]],
       ["Korrektur & Auffrischung","Nachbehandlung und Farbauffrischung von Permanent Make-up.",[["Korrektur","150 €"],["Nur Farbauffrischung","150 €"],["Skizzenanprobe","15 €"]]],
@@ -57,7 +58,7 @@ de:{
     modelsCta:"Als Modell anmelden"},
   adv:{eyebrow:"Warum Annora",title:"Worauf Sie sich verlassen können",items:["Individueller Ansatz","Natürliche Ergebnisse","Liebe zum Detail","Hochwertige Materialien","Praxisnahe Ausbildung","Angenehme Atmosphäre"]},
   rev:{eyebrow:"Bewertungen",title:"Stimmen von Kundinnen und Schülerinnen",items:[["Ich kann mich gar nicht sattsehen – ich strahle heute den ganzen Tag, die Begeisterung weicht nicht von meinen Lippen. Sie sind wunderschön, perfekt und einfach zauberhaft. Sie sind eine großartige Meisterin und zugleich eine warmherzige, liebe, zarte und bezaubernde junge Frau. Tausend Dank!","Kundin · Lippen"],["Das ist noch untertrieben. Du bist einfach eine Zauberin, ich bin immer noch ganz hin und weg und kann nicht aufhören, mich anzusehen. Ich werde nur dich weiterempfehlen, Anna.","Kundin"],["Mir hat alles gefallen – Annas Zugang zu ihrer Arbeit. Dank ihrer Erklärungen und ihrer Hilfe habe ich gelernt, wunderschöne Augenbrauen zu machen. Die Atmosphäre in der Ausbildung war ganz besonders. Ich komme auch zum Remover wieder.","Schülerin · Basiskurs"],["Ich habe den Basiskurs für Permanent Make-up von Augenbrauen und Lippen absolviert. Die Ausbildung hat mir sehr gefallen: alle Videos in hervorragender Qualität, die Informationen sind maximal verständlich, nach dem Anschauen bleiben kaum Fragen offen. Anna war immer erreichbar und hat mir geholfen, mein Starter-Set für die Ausbildung aufzuwerten. Insgesamt sind meine Eindrücke durchweg positiv.","Schülerin · Online-Kurs"],["Ich habe lange gezögert, wo ich einen Permanent-Make-up-Kurs machen soll. Ich habe viel recherchiert, dich gefunden und sofort geschrieben – denn was du machst, ist pure Schönheit, deine Hände sind einfach golden. Am meisten hatte ich Angst davor, an Modellen zu beginnen, und ich bin so dankbar, dass du immer an meiner Seite warst. Ich habe nach Gold gesucht und den schönsten Schatz gefunden.","Schülerin · Permanent-Make-up-Kurs"],["Anna, von Herzen Danke für diesen Tag und diese kraftvolle Masterclass! Ihre Energie, Ihre Art zu vermitteln, Ihre Liebe zur Arbeit – das ist einfach Feuer. Mit Ihnen möchte man wachsen, kreativ sein, nicht stehen bleiben. Ich habe schon zwei Kurse bei Ihnen gemacht und verfolge Sie seitdem ständig: Ihre Arbeiten, Ihre Seite, Ihr Ansatz – alles motiviert und gibt Selbstvertrauen.","Teilnehmerin · Masterclass"]]},
-  contact:{eyebrow:"Kontakt",title:"Schreiben Sie Anna",lead:"Termin, Frage zur Behandlung oder Ausbildung – direkt und persönlich im Messenger."},
+  contact:{phoneNote:"Anruf oder WhatsApp – während Behandlungen rufe ich zurück.",eyebrow:"Kontakt",title:"Schreiben Sie Anna",lead:"Termin, Frage zur Behandlung oder Ausbildung – direkt und persönlich im Messenger."},
   cta:{book:"Termin anfragen",apply:"Ausbildung anfragen",more:"Mehr auf Instagram"},
   tg:{clients:"Für Kundinnen & Models",artists:"Für Artists & Schülerinnen",personal:"Persönlicher Kanal von Anna"},
   foot:{imprint:"Impressum",privacy:"Datenschutz",cookies:"Cookie-Einstellungen"},
@@ -105,7 +106,7 @@ uk:{
     modelsCta:"Записатися моделлю"},
   adv:{eyebrow:"Чому Annora",title:"На що можна покластися",items:["Індивідуальний підхід","Природні результати","Увага до деталей","Якісні матеріали","Практичний підхід до навчання","Комфортна атмосфера"]},
   rev:{eyebrow:"Відгуки",title:"Кажуть клієнтки й учениці",items:[["Я не можу налюбуватися — сьогодні цілий день сяю, захват не сходить з моїх вуст. Вони прекрасні, ідеальні й просто феєричні. Ви мега крутий майстер і водночас тепла, мила, ніжна й чарівна дівчина. Величезне вам дякую!","Клієнтка · губи"],["Ой, не те слово. Ти просто чарівниця, я досі не можу отямитись — дивлюся й не надивлюся. Рекомендуватиму тільки тебе, Анечко.","Клієнтка"],["Усе сподобалось — підхід Ані до своєї справи. Завдяки її поясненням і допомозі я навчилась робити шикарні брови. Атмосфера на навчанні була взагалі особлива. Прийду ще на ремувер.","Учениця · базовий курс"],["Я пройшла базовий курс з перманентного макіяжу брів і губ. Навчання дуже сподобалось: усі відео в чудовій якості, інформація подається максимально зрозуміло, питань після перегляду мінімум. Аня завжди була на зв’язку й допомогла мені з перетворенням стартового набору для навчання. Загалом враження найпозитивніші.","Учениця · онлайн-курс"],["Я довго вагалась, де проходити курси перманенту. Сиділа, вичитувала — і ось знайшла тебе й одразу написала, бо те, що ти робиш, — це краса, твої руки просто золоті. Найбільше мене лякало почати робити перманент на моделях, і я дуже вдячна, що ти завжди була поруч. Я шукала золото, а знайшла скарб найпрекрасніший.","Учениця · курс перманенту"],["Аню, щиро дякую за цей день і такий потужний майстер-клас! Ваша енергія, подача, любов до справи — це просто вогонь. З вами хочеться рости, творити, не зупинятись. Я проходила у вас уже два курси й відтоді постійно стежу за вами: ваші роботи, сторінка, підхід — усе заряджає на розвиток і дає віру в себе.","Учасниця · майстер-клас"]]},
-  contact:{eyebrow:"Контакти",title:"Напишіть Анні",lead:"Запис, питання про процедуру чи навчання — напряму в месенджері."},
+  contact:{phoneNote:"Дзвінок або WhatsApp – якщо я на процедурі, передзвоню.",eyebrow:"Контакти",title:"Напишіть Анні",lead:"Запис, питання про процедуру чи навчання — напряму в месенджері."},
   cta:{book:"Записатися",apply:"Заявка на навчання",more:"Більше в Instagram"},
   tg:{clients:"Для клієнтів і моделей",artists:"Для майстрів і учнів",personal:"Особистий канал Анни"},
   foot:{imprint:"Impressum",privacy:"Конфіденційність",cookies:"Налаштування cookies"},
@@ -153,7 +154,7 @@ en:{
     modelsCta:"Sign up as a model"},
   adv:{eyebrow:"Why Annora",title:"What you can rely on",items:["Individual approach","Natural results","Attention to detail","High-quality materials","Hands-on training","Comfortable atmosphere"]},
   rev:{eyebrow:"Reviews",title:"What clients and students say",items:[["I can’t stop admiring them – I’ve been glowing all day, the delight won’t leave my lips. They are beautiful, perfect, simply magical. You are an incredibly skilled artist and at the same time a warm, sweet, gentle and charming young woman. Thank you so much!","Client · lips"],["“Amazing” isn’t even the word. You’re simply a magician, I still can’t get over it and keep admiring the result. I will recommend only you, Anna.","Client"],["I loved everything – Anna’s approach to her craft. Thanks to her explanations and help I learned to do gorgeous brows. The atmosphere during the training was really special. I’ll be back for the remover.","Student · basic course"],["I completed the basic permanent make-up course for brows and lips. I really enjoyed the training: all videos in excellent quality, the information is as clear as it gets, and very few questions are left after watching. Anna was always available and helped me upgrade my starter set for the training. Overall, my impressions are entirely positive.","Student · online course"],["I hesitated for a long time about where to take a permanent make-up course. I searched and read a lot, found you and wrote right away – because what you do is pure beauty, your hands are simply golden. My biggest fear was starting on models, and I’m so grateful you were always by my side. I was looking for gold and found the most beautiful treasure.","Student · permanent make-up course"],["Anna, thank you so much for this day and such a powerful masterclass! Your energy, your delivery, your love for the craft – it’s simply fire. With you, you want to grow, create, never stop. I’ve already taken two courses with you and have followed you ever since: your work, your page, your approach – it all energises and gives confidence.","Participant · masterclass"]]},
-  contact:{eyebrow:"Contact",title:"Message Anna",lead:"Appointments, questions about treatments or training – directly in your messenger."},
+  contact:{phoneNote:"Call or WhatsApp – if I’m with a client, I’ll call you back.",eyebrow:"Contact",title:"Message Anna",lead:"Appointments, questions about treatments or training – directly in your messenger."},
   cta:{book:"Book an appointment",apply:"Apply for Training",more:"See more on Instagram"},
   tg:{clients:"For clients & models",artists:"For artists & students",personal:"Anna's personal channel"},
   foot:{imprint:"Impressum",privacy:"Privacy",cookies:"Cookie settings"},
@@ -226,6 +227,11 @@ document.addEventListener("click",e=>{
 });
 
 /* ---------- аналитика: события уходят в dataLayer (GTM → GA4) ---------- */
+document.addEventListener("click",e=>{
+  const a=e.target.closest("a.tel"); if(!a) return;
+  const p={link_channel:"phone",link_intent:"call",link_section:(a.closest("section")||{}).id||(a.closest("footer")?"footer":"other")};
+  track("phone_click",p); track("appointment_click",p);
+});
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
 function track(event,params){ dataLayer.push(Object.assign({},utm,params,{event,page_language:lang})); }
@@ -321,6 +327,7 @@ function render(){
   const st=t.training.struct;
   $("#struct").innerHTML=`<div class="s-head"><p class="s-chips">${esc(st.head)}</p><p>${esc(st.lead)}</p></div><div class="days">`+st.days.map((d,i)=>`<article class="day"><p class="eyebrow">${esc(st.label)} · ${esc(st.day)} ${i+1}</p><h4>${esc(d[0])}</h4><p class="day-lead">${esc(d[1])}</p><dl>${d[2].map(b=>`<dt>${esc(b[0])}</dt><dd>${esc(b[1])}</dd>`).join("")}</dl><p class="day-res"><b>${esc(st.res)}</b>${esc(d[3])}</p></article>`).join("")+`</div>`;
   $("#models").innerHTML=rows(t.training.models);
+  $(".models").hidden=!CONFIG.models;
   $("#adv").innerHTML=t.adv.items.map(s=>`<li>${esc(s)}</li>`).join("");
   $("#rev").innerHTML=t.rev.items.map(r=>`<blockquote><p>${esc(r[0])}</p><cite>${esc(r[1])}</cite></blockquote>`).join("");
   $$(".lang a").forEach(a=>{ if(a.dataset.lang===lang) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
