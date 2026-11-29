@@ -1,27 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://annorapermanent.com/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://annorapermanent.com/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://annorapermanent.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://annorapermanent.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://annorapermanent.com/"/>
+    <image:image><image:loc>https://annorapermanent.com/img/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-brows.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-lips.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-lashline.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-correction.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-removal.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g1.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g2.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g3.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g4.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g5.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g6.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g7.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g8.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/train.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/student.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://annorapermanent.com/uk/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://annorapermanent.com/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://annorapermanent.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://annorapermanent.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://annorapermanent.com/"/>
+    <image:image><image:loc>https://annorapermanent.com/img/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-brows.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-lips.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-lashline.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-correction.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-removal.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g1.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g2.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g3.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g4.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g5.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g6.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g7.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g8.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/train.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/student.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://annorapermanent.com/en/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-11-29</lastmod>
     <xhtml:link rel="alternate" hreflang="de" href="https://annorapermanent.com/"/>
     <xhtml:link rel="alternate" hreflang="uk" href="https://annorapermanent.com/uk/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://annorapermanent.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://annorapermanent.com/"/>
+    <image:image><image:loc>https://annorapermanent.com/img/hero.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-brows.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-lips.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-lashline.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-liner.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-correction.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/svc-removal.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g1.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g2.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g3.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g4.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g5.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g6.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g7.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/g8.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/train.webp</image:loc></image:image>
+    <image:image><image:loc>https://annorapermanent.com/img/student.webp</image:loc></image:image>
   </url>
 </urlset>

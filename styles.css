@@ -118,6 +118,8 @@ nav a:hover{color:var(--wine)}
 .training h2,.training .eyebrow{color:var(--paper)}
 .training .eyebrow{opacity:.7}
 .training .lead{color:var(--sand)}
+.intro{max-width:700px;margin:14px 0 0;line-height:1.65;color:var(--muted)}
+.training .intro{color:rgba(255,250,245,.82)}
 .formats{display:grid;gap:12px;margin:28px 0}
 .format{border:1px solid rgba(233,220,205,.28);border-radius:4px;padding:20px}
 .format p{font-size:14.5px;color:rgba(255,250,245,.75);margin:8px 0 0}
