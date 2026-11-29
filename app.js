@@ -14,7 +14,8 @@ const CONFIG = {
     price: "100 €", oldPrice: "150 €"
   },
   models: false,                   // блок «Modelle gesucht» в разделе обучения: true — показать (не забыть обновить даты курса в T.*.training.modelsTitle)
-  gtmId: "GTM-KB9NSLTW",             // контейнер Google Tag Manager
+  gtmId: "",                         // Google Tag Manager отключён (контейнер слал данные в чужой ресурс GA4); старый ID: GTM-KB9NSLTW
+  gaId: "G-4XM3ZPK94D",              // Google Analytics 4, ресурс 330077124 (связан с Google Ads)
   adsId: "AW-10978525985",           // Google Ads (gtag.js), грузится только после согласия
   adsConversion: "WwKqCJuH3MEdEKGG_PIo"     // ярлык конверсии «Клик WhatsApp» (клики по WhatsApp и по телефону)
 };
@@ -63,7 +64,7 @@ de:{
   cta:{book:"Termin anfragen",apply:"Ausbildung anfragen",more:"Mehr auf Instagram"},
   tg:{clients:"Für Kundinnen & Models",artists:"Für Artists & Schülerinnen",personal:"Persönlicher Kanal von Anna"},
   foot:{imprint:"Impressum",privacy:"Datenschutz",cookies:"Cookie-Einstellungen"},
-  consent:{text:"Wir nutzen Google Tag Manager, Google Analytics und Google Ads nur mit Ihrer Einwilligung, um die Nutzung der Website statistisch auszuwerten und unsere Werbung zu messen. Sie können Ihre Wahl jederzeit ändern.",no:"Ablehnen",yes:"Akzeptieren"},
+  consent:{text:"Wir nutzen Google Analytics und Google Ads nur mit Ihrer Einwilligung, um die Nutzung der Website statistisch auszuwerten und unsere Werbung zu messen. Sie können Ihre Wahl jederzeit ändern.",no:"Ablehnen",yes:"Akzeptieren"},
   ph:{hero:"Foto · Anna",about:"Foto · Porträt",train:"Foto · Schulung",student:"Foto · Schülerarbeit",work:"Foto · Arbeit"},
   alt:{hero:"Anna, Permanent-Make-up-Artistin in München",about:"Starter-Set von Champion Permanent Makeup – ein Geschenk für Kursteilnehmerinnen",train:"PMU-Ausbildung: Farbauswahl am Pigmentständer",student:"PMU-Ausbildung: Unterricht mit Lernmaterial",work:["Powder Brows – Permanent Make-up Augenbrauen in München","Permanent Make-up Lippen in zartem Rosé","Permanent Make-up Lidstrich mit Flügel","Augenbrauen in weicher Powder-Technik","Lippenpigmentierung in sattem Rot","Natürliche Powder Brows – Permanent Make-up Augenbrauen","Permanent Make-up Lippen in Korallton","Permanent Make-up Lippen in Nude-Ton"],svc:["Augenbrauen mit Permanent Make-up","Lippen mit Permanent Make-up","Wimpernkranz – Auge mit verdichteter Wimpernlinie","Lidstrich mit Schattierung","Korrektur von Augenbrauen","Augenbrauen, vorher und nachher"],kit1:"Starter-Set von Champion: Gerät, Cartridges, Pigmente und Verpackung",kit2:"Skizzen-Set von Champion: Paste, Pinsel und Stifte",kit3:"CHAMPION-Makroobjektiv mit Smartphone-Clip",kit4:"CHAMPION-Maschinen und Cartridges"},
   wa:{remover:"Hallo Anna! Ich interessiere mich für die Online-Ausbildung zur Entfernung mit Remover (390 €).",promo:"Hallo Anna! Ich interessiere mich für die Aktion: Entfernung mit Remover für 100 €.",appointment:"Hallo Anna! Ich möchte einen Termin für Permanent Make-up anfragen.",training:"Hallo Anna! Ich interessiere mich für die PMU Ausbildung.",model:"Hallo Anna! Ich möchte mich als Modell für den Basiskurs (23.–27. November) anmelden."}
@@ -111,7 +112,7 @@ uk:{
   cta:{book:"Записатися",apply:"Заявка на навчання",more:"Більше в Instagram"},
   tg:{clients:"Для клієнтів і моделей",artists:"Для майстрів і учнів",personal:"Особистий канал Анни"},
   foot:{imprint:"Impressum",privacy:"Конфіденційність",cookies:"Налаштування cookies"},
-  consent:{text:"Ми використовуємо Google Tag Manager, Google Analytics і Google Ads лише з вашої згоди, щоб вести статистику відвідувань сайту та вимірювати ефективність реклами. Вибір можна змінити будь-коли.",no:"Відхилити",yes:"Прийняти"},
+  consent:{text:"Ми використовуємо Google Analytics і Google Ads лише з вашої згоди, щоб вести статистику відвідувань сайту та вимірювати ефективність реклами. Вибір можна змінити будь-коли.",no:"Відхилити",yes:"Прийняти"},
   ph:{hero:"Фото · Анна",about:"Фото · Портрет",train:"Фото · Навчання",student:"Фото · Робота учениці",work:"Фото · Робота"},
   alt:{hero:"Анна, майстер перманентного макіяжу в Мюнхені",about:"Стартовий набір Champion Permanent Makeup — подарунок для учениць",train:"Навчання PMU: підбір кольору на стійці з пігментами",student:"Навчання PMU: заняття з навчальними матеріалами",work:["Пудрові брови — перманентний макіяж брів у Мюнхені","Перманентний макіяж губ у ніжному рожевому відтінку","Перманентні стрілки з хвостиком","Брови в м’якій пудровій техніці","Перманентний макіяж губ у насиченому червоному","Природні пудрові брови — перманентний макіяж","Перманентний макіяж губ у кораловому відтінку","Перманентний макіяж губ у нюдовому відтінку"],svc:["Брови, перманентний макіяж","Губи, перманентний макіяж","Міжвійка — око з підкресленою лінією вій","Стрілка з розтушовкою","Корекція брів","Брови до і після"],kit1:"Стартовий набір Champion: апарат, картриджі, пігменти та пакування",kit2:"Набір для ескізу Champion: паста, пензлі та олівці",kit3:"Макролінза CHAMPION із кліпсою для смартфона",kit4:"Апарати та картриджі CHAMPION"},
   wa:{remover:"Добрий день, Анно! Мене цікавить онлайн-навчання з видалення ремувером (390 €).",promo:"Добрий день, Анно! Хочу записатися на видалення ремувером за акцією 100 €.",appointment:"Добрий день, Анно! Хочу записатися на перманентний макіяж.",training:"Добрий день, Анно! Мене цікавить навчання перманентному макіяжу.",model:"Добрий день, Анно! Хочу записатися моделлю на базовий курс (23–27 листопада)."}
@@ -159,7 +160,7 @@ en:{
   cta:{book:"Book an appointment",apply:"Apply for Training",more:"See more on Instagram"},
   tg:{clients:"For clients & models",artists:"For artists & students",personal:"Anna's personal channel"},
   foot:{imprint:"Impressum",privacy:"Privacy",cookies:"Cookie settings"},
-  consent:{text:"We use Google Tag Manager, Google Analytics and Google Ads only with your consent, to measure how this website is used and how our ads perform. You can change your choice at any time.",no:"Decline",yes:"Accept"},
+  consent:{text:"We use Google Analytics and Google Ads only with your consent, to measure how this website is used and how our ads perform. You can change your choice at any time.",no:"Decline",yes:"Accept"},
   ph:{hero:"Photo · Anna",about:"Photo · Portrait",train:"Photo · Training",student:"Photo · Student work",work:"Photo · Work"},
   alt:{hero:"Anna, permanent make-up artist in Munich",about:"Champion Permanent Makeup starter set – a gift for training participants",train:"PMU training: choosing colour at the pigment stand",student:"PMU training: lesson with study materials",work:["Powder brows – permanent make-up brows in Munich","Permanent make-up lips in a soft rosé","Permanent eyeliner with a wing","Brows in a soft powder technique","Lip blush in a rich red","Natural powder brows – permanent make-up","Permanent make-up lips in coral","Permanent make-up lips in a nude shade"],svc:["Eyebrows, permanent make-up","Lips, permanent make-up","Lash line – eye with enhanced lash line","Eyeliner with shading","Eyebrow correction","Eyebrows, before and after"],kit1:"Champion starter kit: machine, cartridges, pigments and packaging",kit2:"Champion sketching set: paste, brushes and pencils",kit3:"CHAMPION macro lens with smartphone clip",kit4:"CHAMPION machines and cartridges"},
   wa:{remover:"Hello Anna! I'm interested in the online training in removal with remover (390 €).",promo:"Hello Anna! I'm interested in the offer: removal with remover for 100 €.",appointment:"Hello Anna! I'd like to book a permanent make-up appointment.",training:"Hello Anna! I'm interested in PMU training.",model:"Hello Anna! I would like to sign up as a model for the basic course (23–27 November)."}
@@ -185,6 +186,7 @@ const LINKS = {
   telegram:  Object.fromEntries(Object.entries(CONFIG.telegram||{}).map(([k,v])=>[k,clean(v,/^[A-Za-z][A-Za-z0-9_]{4,31}$/)])),
   gtm:       clean(CONFIG.gtmId,/^GTM-[A-Z0-9]{4,12}$/),
   ads:       clean(CONFIG.adsId,/^AW-[0-9]{6,12}$/),
+  ga:        clean(CONFIG.gaId,/^G-[A-Z0-9]{6,12}$/),
   adsConv:   clean(CONFIG.adsConversion,/^[A-Za-z0-9_-]{8,40}$/)
 };
 
@@ -236,7 +238,10 @@ document.addEventListener("click",e=>{
 });
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
-function track(event,params){ dataLayer.push(Object.assign({},utm,params,{event,page_language:lang})); }
+function track(event,params){
+  dataLayer.push(Object.assign({},utm,params,{event,page_language:lang}));
+  if(adsLoaded && LINKS.ga) gtag("event",event,Object.assign({},params,{page_language:lang,send_to:LINKS.ga}));   // GA4 напрямую (gtag.js)
+}
 document.addEventListener("click",e=>{
   const a=e.target.closest("a[data-channel]");
   if(!a || !a.dataset.live) return;               // заглушки без настоящей ссылки не считаются
@@ -259,10 +264,13 @@ function loadGTM(){
   const s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtm.js?id="+LINKS.gtm; document.head.appendChild(s);
 }
 let adsLoaded = false;
-function loadAds(){
-  if(!LINKS.ads || adsLoaded) return; adsLoaded=true;
-  const s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+LINKS.ads; document.head.appendChild(s);
-  gtag("js",new Date()); gtag("config",LINKS.ads);
+function loadAds(){   // gtag.js: Google Analytics 4 + Google Ads, только после согласия
+  const first=LINKS.ga||LINKS.ads;
+  if(!first || adsLoaded) return; adsLoaded=true;
+  const s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+first; document.head.appendChild(s);
+  gtag("js",new Date());
+  if(LINKS.ga) gtag("config",LINKS.ga,{page_language:lang});
+  if(LINKS.ads) gtag("config",LINKS.ads);
 }
 /* конверсия Google Ads: только если тег Ads уже загружен (то есть посетитель дал согласие) */
 function adsConversion(){
