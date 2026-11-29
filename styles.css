@@ -170,6 +170,7 @@ body.plain{padding-bottom:0}
 .phone{margin-top:26px}
 .phone a{font-size:20px;font-weight:700;letter-spacing:.03em;color:inherit;text-decoration:none}
 .phone span{display:block;margin-top:4px;font-size:13.5px;color:var(--muted)}
+.hours{margin-top:18px;font-size:14px;font-weight:600}
 .addr{margin-top:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);font-weight:700}
 
 footer{border-top:1px solid var(--sand);padding:26px 0;font-size:12.5px;color:var(--muted)}
