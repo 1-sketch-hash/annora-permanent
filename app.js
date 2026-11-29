@@ -15,7 +15,8 @@ const CONFIG = {
   },
   models: false,                   // блок «Modelle gesucht» в разделе обучения: true — показать (не забыть обновить даты курса в T.*.training.modelsTitle)
   gtmId: "GTM-KB9NSLTW",             // контейнер Google Tag Manager
-  adsId: "AW-10978525985"            // Google Ads (gtag.js), грузится только после согласия
+  adsId: "AW-10978525985",           // Google Ads (gtag.js), грузится только после согласия
+  adsConversion: "WwKqCJuH3MEdEKGG_PIo"     // ярлык конверсии «Клик WhatsApp» (клики по WhatsApp и по телефону)
 };
 
 const T = {
@@ -183,7 +184,8 @@ const LINKS = {
   facebook:  clean(CONFIG.facebookUrl,/^https:\/\/www\.facebook\.com\/[A-Za-z0-9._\/-]{1,100}$/),
   telegram:  Object.fromEntries(Object.entries(CONFIG.telegram||{}).map(([k,v])=>[k,clean(v,/^[A-Za-z][A-Za-z0-9_]{4,31}$/)])),
   gtm:       clean(CONFIG.gtmId,/^GTM-[A-Z0-9]{4,12}$/),
-  ads:       clean(CONFIG.adsId,/^AW-[0-9]{6,12}$/)
+  ads:       clean(CONFIG.adsId,/^AW-[0-9]{6,12}$/),
+  adsConv:   clean(CONFIG.adsConversion,/^[A-Za-z0-9_-]{8,40}$/)
 };
 
 /* ---------- UTM: только известные ключи, только строки, с ограничением длины ---------- */
@@ -230,7 +232,7 @@ document.addEventListener("click",e=>{
 document.addEventListener("click",e=>{
   const a=e.target.closest("a.tel"); if(!a) return;
   const p={link_channel:"phone",link_intent:"call",link_section:(a.closest("section")||{}).id||(a.closest("footer")?"footer":"other")};
-  track("phone_click",p); track("appointment_click",p);
+  track("phone_click",p); track("appointment_click",p); adsConversion();
 });
 window.dataLayer = window.dataLayer || [];
 function gtag(){ dataLayer.push(arguments); }
@@ -240,6 +242,7 @@ document.addEventListener("click",e=>{
   if(!a || !a.dataset.live) return;               // заглушки без настоящей ссылки не считаются
   const p={link_channel:a.dataset.channel,link_intent:a.dataset.intent,link_section:a.closest(".sticky")?"sticky_bar":((a.closest("section")||{}).id||(a.closest(".hero")?"hero":"other"))};
   track(a.dataset.channel+"_click",p);
+  if(a.dataset.channel==="whatsapp") adsConversion();
   if(a.dataset.intent==="appointment"||a.dataset.intent==="model"||a.dataset.intent==="promo") track("appointment_click",p);
   if(a.dataset.intent==="training"||a.dataset.intent==="remover") track("training_click",p);
 });
@@ -260,6 +263,10 @@ function loadAds(){
   if(!LINKS.ads || adsLoaded) return; adsLoaded=true;
   const s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+LINKS.ads; document.head.appendChild(s);
   gtag("js",new Date()); gtag("config",LINKS.ads);
+}
+/* конверсия Google Ads: только если тег Ads уже загружен (то есть посетитель дал согласие) */
+function adsConversion(){
+  if(adsLoaded && LINKS.ads && LINKS.adsConv) gtag("event","conversion",{send_to:LINKS.ads+"/"+LINKS.adsConv});
 }
 function clearGoogleCookies(){
   const host=location.hostname, root="."+host.split(".").slice(-2).join(".");
