@@ -185,6 +185,7 @@ footer a,footer button{all:unset;display:inline-block;padding:10px 0;cursor:poin
 .consent{position:fixed;left:12px;right:12px;bottom:84px;z-index:50;background:var(--paper);border:1px solid var(--sand);border-radius:8px;padding:18px;box-shadow:0 12px 40px rgba(61,11,22,.18);display:none;max-width:460px}
 .consent.open{display:block}
 .consent p{font-size:13.5px;color:var(--muted)}
+.consent .ctitle{font-size:15px;font-weight:700;color:var(--wine);margin-bottom:6px}
 .consent .row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .consent .clink{font-size:13px;font-weight:700;text-decoration:underline;color:var(--wine)}
 .consent .btn{min-height:44px;font-size:11px;padding:0 10px;width:100%}
