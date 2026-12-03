@@ -207,12 +207,15 @@ const utm = (()=>{
   }catch(e){ return fromUrl; }
 })();
 
+/* пришёл из Google Ads (gclid или utm google/cpc): в текст WhatsApp добавляется «(Google)», чтобы Анна видела заявки с рекламы без cookies */
+const fromGoogleAds = !!utm.gclid || (/google/i.test(utm.utm_source||"") && /cpc|paid|ads/i.test(utm.utm_medium||""));
+
 /* ---------- ссылки на каналы ---------- */
 function href(channel,intent){
   if(channel==="instagram" && LINKS.instagram) return intent==="profile" ? `https://www.instagram.com/${LINKS.instagram}/` : `https://ig.me/m/${LINKS.instagram}`;
   if(channel==="facebook" && LINKS.facebook) return LINKS.facebook;
   if(channel==="telegram" && LINKS.telegram[intent]) return `https://t.me/${LINKS.telegram[intent]}`;
-  if(channel==="whatsapp" && LINKS.whatsapp) return `https://wa.me/${LINKS.whatsapp}?text=${encodeURIComponent(T[lang].wa[intent]||T[lang].wa.appointment)}`;
+  if(channel==="whatsapp" && LINKS.whatsapp) return `https://wa.me/${LINKS.whatsapp}?text=${encodeURIComponent((T[lang].wa[intent]||T[lang].wa.appointment)+(fromGoogleAds?" (Google)":""))}`;
   return "#contact";
 }
 function wireLinks(){
