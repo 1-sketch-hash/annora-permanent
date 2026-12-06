@@ -17,7 +17,7 @@ const CONFIG = {
   gtmId: "",                         // Google Tag Manager отключён (контейнер слал данные в чужой ресурс GA4); старый ID: GTM-KB9NSLTW
   gaId: "G-4XM3ZPK94D",              // Google Analytics 4, ресурс 330077124 (связан с Google Ads)
   adsId: "AW-10978525985",           // Google Ads (gtag.js), грузится только после согласия
-  adsConversion: "WwKqCJuH3MEdEKGG_PIo"     // ярлык конверсии «Клик WhatsApp» (клики по WhatsApp и по телефону)
+  adsConversion: "WwKqCJuH3MEdEKGG_PIo"     // ярлык конверсии «Клик контакт» (WhatsApp, телефон, Instagram Direct, Telegram для клиенток, Facebook)
 };
 
 const T = {
@@ -250,7 +250,7 @@ document.addEventListener("click",e=>{
   if(!a || !a.dataset.live) return;               // заглушки без настоящей ссылки не считаются
   const p={link_channel:a.dataset.channel,link_intent:a.dataset.intent,link_section:a.closest(".sticky")?"sticky_bar":((a.closest("section")||{}).id||(a.closest(".hero")?"hero":"other"))};
   track(a.dataset.channel+"_click",p);
-  if(a.dataset.channel==="whatsapp") adsConversion();
+  if(a.dataset.channel==="whatsapp" || (["instagram","telegram","facebook"].includes(a.dataset.channel) && !["profile","artists","personal"].includes(a.dataset.intent))) adsConversion();   // заявка для Google Ads: WhatsApp, Instagram Direct, Telegram для клиенток, Facebook
   if(a.dataset.intent==="appointment"||a.dataset.intent==="model"||a.dataset.intent==="promo") track("appointment_click",p);
   if(a.dataset.intent==="training"||a.dataset.intent==="remover") track("training_click",p);
 });
