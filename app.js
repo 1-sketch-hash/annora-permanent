@@ -208,6 +208,7 @@ const utm = (()=>{
   UTM_KEYS.forEach(k=>{ const v=p.get(k); if(v) q[k]=v; });
   const fromUrl=pickUtm(q);
   try{
+    if(store.get("consent")!=="yes"){ sessionStorage.removeItem("utm"); return fromUrl; }   // без согласия ничего не храним в браузере
     if(Object.keys(fromUrl).length) sessionStorage.setItem("utm",JSON.stringify(fromUrl));
     return pickUtm(JSON.parse(sessionStorage.getItem("utm")||"{}"));
   }catch(e){ return fromUrl; }
