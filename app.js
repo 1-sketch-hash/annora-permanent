@@ -299,11 +299,13 @@ function setConsent(v){
   if(v==="yes"){ gtag("consent","update",grantedState); loadGTM(); loadAds(); }
   else {
     gtag("consent","update",consentState("denied"));
-    if(gtmLoaded){ clearGoogleCookies(); location.reload(); }   // отзыв согласия: теги выгружаются полностью
+    if(gtmLoaded || adsLoaded){ clearGoogleCookies(); location.reload(); return; }   // отзыв согласия: теги выгружаются полностью
   }
 }
-$("#consentYes").onclick=()=>setConsent("yes");
-$("#consentNo").onclick=()=>setConsent("no");
+let nyAfterConsent=false;   // новогоднее окно ждёт выбора в баннере согласия, чтобы не закрывать его собой
+function nyContinue(){ if(nyAfterConsent){ nyAfterConsent=false; openNy(); } }
+$("#consentYes").onclick=()=>{ setConsent("yes"); nyContinue(); };
+$("#consentNo").onclick=()=>{ setConsent("no"); nyContinue(); };
 $("#consentOpen").onclick=()=>consentBox.classList.add("open");
 if(store.get("consent")==="yes"){ gtag("consent","update",grantedState); loadGTM(); loadAds(); }
 else if(store.get("consent")!=="no") consentBox.classList.add("open");
@@ -413,4 +415,6 @@ const savedLang=store.get("lang");
 if(!qLang && pageLang==="de" && (savedLang==="uk"||savedLang==="en")) location.replace(`/${savedLang}/${location.hash}`);
 render();
 $("#structure").addEventListener("toggle",e=>{ if(e.target.open) track("structure_open"); });
-if(Date.now()<NY_END && !nySeen && !/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)) openNy();
+if(Date.now()<NY_END && !nySeen && !/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)){
+  if(consentBox.classList.contains("open")) nyAfterConsent=true; else openNy();
+}
