@@ -20,7 +20,9 @@ const CONFIG = {
   gtmId: "",                         // Google Tag Manager отключён (контейнер слал данные в чужой ресурс GA4); старый ID: GTM-KB9NSLTW
   gaId: "G-4XM3ZPK94D",              // Google Analytics 4, ресурс 330077124 (связан с Google Ads)
   adsId: "AW-10978525985",           // Google Ads (gtag.js), грузится только после согласия
-  adsConversion: "WwKqCJuH3MEdEKGG_PIo"     // ярлык конверсии «Клик контакт» (WhatsApp, телефон, Instagram Direct, Telegram для клиенток, Facebook)
+  adsConversion: "WwKqCJuH3MEdEKGG_PIo",    // ярлык конверсии «Клик контакт»: запись на процедуру (WhatsApp, телефон, Instagram Direct, Telegram для клиенток, Facebook)
+  adsConversionTraining: "AzzbCOr-nM8dEKGG_PIo",   // ярлык «Клик: Обучение» (обучение и онлайн-курс по ремуверу)
+  adsConversionModel: "BT_4CPGOn88dEKGG_PIo"       // ярлык «Клик: Заявка модели»
 };
 
 const T = {
@@ -193,7 +195,9 @@ const LINKS = {
   gtm:       clean(CONFIG.gtmId,/^GTM-[A-Z0-9]{4,12}$/),
   ads:       clean(CONFIG.adsId,/^AW-[0-9]{6,12}$/),
   ga:        clean(CONFIG.gaId,/^G-[A-Z0-9]{6,12}$/),
-  adsConv:   clean(CONFIG.adsConversion,/^[A-Za-z0-9_-]{8,40}$/)
+  adsConv:   clean(CONFIG.adsConversion,/^[A-Za-z0-9_-]{8,40}$/),
+  adsConvTraining: clean(CONFIG.adsConversionTraining,/^[A-Za-z0-9_-]{8,40}$/),
+  adsConvModel:    clean(CONFIG.adsConversionModel,/^[A-Za-z0-9_-]{8,40}$/)
 };
 
 /* ---------- UTM: только известные ключи, только строки, с ограничением длины ---------- */
@@ -257,7 +261,7 @@ document.addEventListener("click",e=>{
   if(!a || !a.dataset.live) return;               // заглушки без настоящей ссылки не считаются
   const p={link_channel:a.dataset.channel,link_intent:a.dataset.intent,link_section:a.closest(".sticky")?"sticky_bar":((a.closest("section")||{}).id||(a.closest(".hero")?"hero":"other"))};
   track(a.dataset.channel+"_click",p);
-  if(a.dataset.channel==="whatsapp" || (["instagram","telegram","facebook"].includes(a.dataset.channel) && !["profile","artists","personal"].includes(a.dataset.intent))) adsConversion();   // заявка для Google Ads: WhatsApp, Instagram Direct, Telegram для клиенток, Facebook
+  if(a.dataset.channel==="whatsapp" || (["instagram","telegram","facebook"].includes(a.dataset.channel) && !["profile","artists","personal"].includes(a.dataset.intent))) adsConversion(a.dataset.intent);   // заявка для Google Ads: WhatsApp, Instagram Direct, Telegram для клиенток, Facebook
   if(a.dataset.intent==="appointment"||a.dataset.intent==="model"||a.dataset.intent==="promo"||a.dataset.intent==="newyear") track("appointment_click",p);
   if(a.dataset.intent==="training"||a.dataset.intent==="remover") track("training_click",p);
 });
@@ -283,8 +287,9 @@ function loadAds(){   // gtag.js: Google Analytics 4 + Google Ads, только 
   if(LINKS.ads) gtag("config",LINKS.ads);
 }
 /* конверсия Google Ads: только если тег Ads уже загружен (то есть посетитель дал согласие) */
-function adsConversion(){
-  if(adsLoaded && LINKS.ads && LINKS.adsConv) gtag("event","conversion",{send_to:LINKS.ads+"/"+LINKS.adsConv});
+function adsConversion(intent){
+  const label = intent==="training"||intent==="remover" ? LINKS.adsConvTraining : intent==="model" ? LINKS.adsConvModel : LINKS.adsConv;
+  if(adsLoaded && LINKS.ads && label) gtag("event","conversion",{send_to:LINKS.ads+"/"+label});
 }
 function clearGoogleCookies(){
   const host=location.hostname, root="."+host.split(".").slice(-2).join(".");
