@@ -380,3 +380,8 @@ footer a,footer button{all:unset;display:inline-block;padding:10px 0;cursor:poin
 .slots-empty .btn{margin-top:6px}
 @media(min-width:760px){.slots-box{padding:28px}.slots-days{gap:10px}.slots-step .btn{width:auto}}
 @media(hover:hover){.slots-box button:not(:disabled):not([aria-pressed=true]):hover{border-color:var(--wine);color:var(--wine)}}
+.slots-other{max-width:680px;margin-top:22px}
+.slots-other[hidden]{display:none}
+.slots-other p{font-size:16px;margin-bottom:14px}
+.slots-other b{display:block;font-family:var(--serif);font-size:25px;font-weight:500;line-height:1.25;color:var(--wine);margin-bottom:4px}
+@media(max-width:759px){.slots-other .btn{width:100%}}
