@@ -28,7 +28,7 @@ const CONFIG = {
 const T = {
 de:{
   note:"",
-  nav:{about:"Über Anna",services:"Leistungen",portfolio:"Arbeiten",training:"Ausbildung",contact:"Kontakt"},
+  nav:{about:"Über Anna",services:"Leistungen",slots:"Freie Termine",portfolio:"Arbeiten",training:"Ausbildung",contact:"Kontakt"},
   hero:{eyebrow:"PMU · München",sub:"Permanent Make-up & professionelle Ausbildung in München",lead:"Schönheit muss nicht gleich aussehen. Permanent Make-up mit Respekt vor Ihren Gesichtszügen."},
   about:{eyebrow:"Über Anna",title:"Anna Orlenko – PMU-Artist & Trainerin in München",lead:"Ich bin Anna Orlenko – Gründerin von ANNORA Permanent, Permanent-Make-up-Artist und Trainerin, Fachkosmetikerin für apparative Kosmetik.",
     p1:"Seit über 12 Jahren arbeite ich im Permanent Make-up. In dieser Zeit wurde ich Champion der Ukraine, und 2018 kam ich beim Europa Beauty Festival in München unter die Top 10 der Artists Europas. Heute empfange ich in derselben Stadt Kundinnen und unterrichte Artists.",
@@ -47,6 +47,7 @@ de:{
       ["Lidstrich","Vom klassischen Lidstrich bis zur weichen Schattierung.",[["Klassischer Lidstrich","300 €"],["Lidstrich „Winkel“","350 €"],["Lidstrich mit Schattierung","350 €"]]],
       ["Korrektur & Auffrischung","Nachbehandlung und Farbauffrischung von Permanent Make-up.",[["Korrektur","150 €"],["Nur Farbauffrischung","150 €"],["Skizzenanprobe","15 €"]]],
       ["Entfernung & Pflege","Entfernung von altem Permanent Make-up mit Remover und Pflege für die Brauen.",[["Entfernung mit Remover","150 €"],["Brauen-Komplex: Laminierung, Färben, Formen","30 €"]]]]},
+  slots:{eyebrow:"Freie Termine",title:"Wählen Sie Ihren Termin",lead:"Tag und Uhrzeit antippen – und direkt per WhatsApp anfragen.",wk0:"Diese Woche",wk1:"Nächste Woche",time:"Freie Zeiten",svc:"Was möchten Sie machen?",unsure:"Weiß ich noch nicht",cta:"Per WhatsApp anfragen",note:"Ihr Termin ist fest gebucht, sobald Anna ihn in WhatsApp bestätigt.",empty:"Gerade sind online keine freien Termine eingetragen. Schreiben Sie Anna – sie findet eine passende Zeit für Sie.",hero0:"Freie Termine diese Woche",hero1:"Freie Termine nächste Woche",free:"frei",none:"keine freien Zeiten",at:"Uhr",msg:"Hallo Anna! Ich möchte gern den freien Termin am {date} um {time} Uhr buchen.",msgSvc:" Behandlung: {svc}."},
   portfolio:{eyebrow:"Portfolio",title:"Echte Ergebnisse: Augenbrauen, Lippen, Lidstrich",lead:"Nur eigene Arbeiten – frisch und abgeheilt."},
   training:{cert:"Nach jedem Kurs und jeder Weiterbildung erhalten Sie ein Zertifikat.",eyebrow:"Ausbildung & Schulung",title:"PMU Ausbildung in München",intro:"Lernen Sie Permanent Make-up im Einzelunterricht bei Anna Orlenko in München: im Basiskurs für Einsteigerinnen ohne Vorkenntnisse (Powder Brows, Lippen, Wimpernkranz), in Einzelkursen für eine Zone oder in einer individuellen Weiterbildung für PMU-Artists. Die Schulung zur Entfernung von Permanent Make-up mit Remover findet online statt.",lead:"Vom ersten Strich bis zur sicheren Arbeit am Modell.",
     p:"Online-Vorbereitung, Einzelunterricht in München und eigene Arbeiten an Modellen unter meiner Kontrolle.",
@@ -77,7 +78,7 @@ de:{
 },
 uk:{
   note:"",
-  nav:{about:"Про Анну",services:"Послуги",portfolio:"Роботи",training:"Навчання",contact:"Контакти"},
+  nav:{about:"Про Анну",services:"Послуги",slots:"Вільні дати",portfolio:"Роботи",training:"Навчання",contact:"Контакти"},
   hero:{eyebrow:"PMU · Мюнхен",sub:"Перманентний макіяж і професійне навчання в Мюнхені",lead:"Краса не має бути однаковою. Перманент із повагою до ваших рис."},
   about:{eyebrow:"Про Анну",title:"Анна Орленко — майстер і тренер з перманентного макіяжу в Мюнхені",lead:"Мене звати Анна Орленко. Я засновниця ANNORA Permanent, майстер і тренер перманентного макіяжу, майстер апаратної косметології.",
     p1:"У перманентному макіяжі я понад 12 років. За цей час я стала чемпіонкою України, а у 2018 році увійшла до топ-10 майстрів Європи на Europa Beauty Festival у Мюнхені. Зараз у цьому ж місті я приймаю клієнтів і навчаю майстрів.",
@@ -96,6 +97,7 @@ uk:{
       ["Стрілки","Від класичної стрілки до м’якої розтушовки.",[["Класична стрілка","300 €"],["Стрілка «Куточок»","350 €"],["Стрілка з розтушовкою","350 €"]]],
       ["Корекція та оновлення","Корекція перманентного макіяжу та оновлення кольору.",[["Корекція","150 €"],["Оновлення лише кольору","150 €"],["Примірка ескіза","15 €"]]],
       ["Видалення та догляд","Видалення старого перманенту ремувером і догляд за бровами.",[["Видалення ремувером","150 €"],["Комплекс для брів: ламінування, фарбування, оформлення","30 €"]]]]},
+  slots:{eyebrow:"Вільні дати",title:"Оберіть свій час",lead:"Натисніть на день і час – і одразу напишіть у WhatsApp.",wk0:"Цей тиждень",wk1:"Наступний тиждень",time:"Вільний час",svc:"Яка процедура вас цікавить?",unsure:"Ще не знаю",cta:"Записатися у WhatsApp",note:"Запис остаточний, щойно Анна підтвердить його у WhatsApp.",empty:"Зараз на сайті немає вільних дат. Напишіть Анні – вона підбере для вас зручний час.",hero0:"Вільні дати цього тижня",hero1:"Вільні дати наступного тижня",free:"вільно",none:"немає вільного часу",at:"",msg:"Добрий день, Анно! Хочу записатися на вільний час: {date}, {time}.",msgSvc:" Процедура: {svc}."},
   portfolio:{eyebrow:"Портфоліо",title:"Реальні результати: брови, губи, стрілки",lead:"Лише власні роботи — свіжі та загоєні."},
   training:{cert:"Після кожного курсу та підвищення кваліфікації ви отримуєте сертифікат.",eyebrow:"Навчання PMU",title:"Навчання перманентному макіяжу в Мюнхені",intro:"Навчання перманентному макіяжу проходить індивідуально в Мюнхені з Анною Орленко: базовий курс для початківців без досвіду (пудрові брови, губи, міжвійка), окремі курси на одну зону та індивідуальне підвищення кваліфікації для майстрів. Навчання видаленню перманенту ремувером проходить онлайн.",lead:"Від першої лінії до впевненої роботи на моделі.",
     p:"Онлайн-підготовка, індивідуальне навчання в Мюнхені та самостійні роботи на моделях під моїм контролем.",
@@ -126,7 +128,7 @@ uk:{
 },
 en:{
   note:"",
-  nav:{about:"About",services:"Services",portfolio:"Portfolio",training:"Training",contact:"Contact"},
+  nav:{about:"About",services:"Services",slots:"Free slots",portfolio:"Portfolio",training:"Training",contact:"Contact"},
   hero:{eyebrow:"PMU · Munich",sub:"Permanent Make-up & Professional Training in Munich",lead:"Enhance your natural beauty. Learn the art of permanent make-up."},
   about:{eyebrow:"About Anna",title:"Anna Orlenko – PMU artist & trainer in Munich",lead:"I'm Anna Orlenko – founder of ANNORA Permanent, permanent make-up artist and trainer, and a specialist in apparatus cosmetology.",
     p1:"I've worked in permanent make-up for over 12 years. In that time I became champion of Ukraine, and in 2018 I made the top 10 artists in Europe at the Europa Beauty Festival in Munich. Today I see clients and train artists in the same city.",
@@ -145,6 +147,7 @@ en:{
       ["Eyeliner","From a classic line to a soft shaded finish.",[["Classic eyeliner","300 €"],["“Corner” eyeliner","350 €"],["Eyeliner with shading","350 €"]]],
       ["Correction & refresh","Touch-up and colour refresh of permanent make-up.",[["Correction","150 €"],["Colour refresh only","150 €"],["Sketch fitting","15 €"]]],
       ["Removal & care","Removal of old permanent make-up with remover, and brow care.",[["Removal with remover","150 €"],["Brow set: lamination, tint, shaping","30 €"]]]]},
+  slots:{eyebrow:"Free slots",title:"Choose your time",lead:"Tap a day and a time, then send your request on WhatsApp.",wk0:"This week",wk1:"Next week",time:"Available times",svc:"What would you like to have done?",unsure:"Not sure yet",cta:"Request on WhatsApp",note:"Your appointment is booked once Anna confirms it on WhatsApp.",empty:"There are no free slots listed online right now. Message Anna and she will find a time that suits you.",hero0:"Free slots this week",hero1:"Free slots next week",free:"free",none:"no free times",at:"",msg:"Hello Anna! I'd like to book the free slot on {date} at {time}.",msgSvc:" Treatment: {svc}."},
   portfolio:{eyebrow:"Portfolio",title:"Real results: brows, lips, eyeliner",lead:"Only my own work – fresh and healed."},
   training:{cert:"You receive a certificate after every course and advanced training.",eyebrow:"PMU Training",title:"PMU training in Munich",intro:"Learn permanent make-up one-to-one with Anna Orlenko in Munich: a basic course for beginners with no experience (powder brows, lips, lash line), single-zone courses or individual advanced training for PMU artists. The training in permanent make-up removal with remover takes place online.",lead:"From the first stroke to confident work on a model.",
     p:"Online preparation, one-to-one training in Munich and your own work on models under my supervision.",
@@ -262,7 +265,7 @@ document.addEventListener("click",e=>{
   const p={link_channel:a.dataset.channel,link_intent:a.dataset.intent,link_section:a.closest(".sticky")?"sticky_bar":((a.closest("section")||{}).id||(a.closest(".hero")?"hero":"other"))};
   track(a.dataset.channel+"_click",p);
   if(a.dataset.channel==="whatsapp" || (["instagram","telegram","facebook"].includes(a.dataset.channel) && !["profile","artists","personal"].includes(a.dataset.intent))) adsConversion(a.dataset.intent);   // заявка для Google Ads: WhatsApp, Instagram Direct, Telegram для клиенток, Facebook
-  if(a.dataset.intent==="appointment"||a.dataset.intent==="model"||a.dataset.intent==="promo"||a.dataset.intent==="newyear") track("appointment_click",p);
+  if(a.dataset.intent==="appointment"||a.dataset.intent==="model"||a.dataset.intent==="promo"||a.dataset.intent==="newyear"||a.dataset.intent==="slot") track("appointment_click",p);
   if(a.dataset.intent==="training"||a.dataset.intent==="remover") track("training_click",p);
 });
 
@@ -342,6 +345,61 @@ function renderPromo(){
   if(!promoTimer) promoTimer=setInterval(promoTick,1000);
 }
 
+/* ---------- свободные окна (slots.json): две недели, день → время → процедура → WhatsApp ----------
+   Формат файла: {"slots":{"2026-12-23":["11:00","15:00"]}} — время мюнхенское. Прошедшее скрывается само. */
+let SLOTS = {}, slotPick = {week:null,day:null,time:null,svc:null};
+const munich = ()=>{ const p=Object.fromEntries(new Intl.DateTimeFormat("en-GB",{timeZone:"Europe/Berlin",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date()).map(x=>[x.type,x.value])); return {day:`${p.year}-${p.month}-${p.day}`,time:`${p.hour}:${p.minute}`}; };
+const dayAdd = (d,n)=>new Date(Date.parse(d+"T00:00:00Z")+n*864e5).toISOString().slice(0,10);
+const dayFmt = (d,o)=>new Intl.DateTimeFormat({de:"de-DE",uk:"uk-UA",en:"en-GB"}[lang],Object.assign({timeZone:"UTC"},o)).format(Date.parse(d+"T00:00:00Z"));
+function readSlots(j){   // берём только правильные даты и время
+  const o={}, src=j&&j.slots; if(!src||typeof src!=="object") return o;
+  Object.keys(src).forEach(d=>{
+    if(!/^\d{4}-\d{2}-\d{2}$/.test(d)||isNaN(Date.parse(d+"T00:00:00Z"))||!Array.isArray(src[d])) return;
+    const v=[...new Set(src[d].filter(x=>typeof x==="string"&&/^([01]\d|2[0-3]):[0-5]\d$/.test(x)))].sort(); if(v.length) o[d]=v;
+  });
+  return o;
+}
+function slotWeeks(){
+  const now=munich(), wd=(new Date(now.day+"T00:00:00Z").getUTCDay()+6)%7, mon=dayAdd(now.day,-wd);
+  return [0,1].map(w=>[...Array(7)].map((_,i)=>{ const day=dayAdd(mon,w*7+i); return {day,past:day<now.day,times:(SLOTS[day]||[]).filter(h=>day>now.day||(day===now.day&&h>now.time))}; }));
+}
+function renderSlots(){
+  const t=T[lang].slots, weeks=slotWeeks(), has=weeks.map(w=>w.some(d=>d.times.length)), any=has[0]||has[1], P=slotPick;
+  $("#slotsBox").hidden=!any; $("#slotsEmpty").hidden=any;
+  const hero=$("#heroSlots"); hero.hidden=!any; if(!any) return;
+  $("#heroSlotsText").textContent=has[0]?t.hero0:t.hero1;
+  if(P.week===null||!has[P.week]) P.week=has[0]?0:1;
+  const days=weeks[P.week];
+  if(!days.some(d=>d.day===P.day&&d.times.length)){ P.day=days.find(d=>d.times.length).day; P.time=null; }
+  const cur=days.find(d=>d.day===P.day); if(!cur.times.includes(P.time)) P.time=null;
+  $("#slotsWeeks").innerHTML=[0,1].map(w=>`<button type="button" data-week="${w}" aria-pressed="${w===P.week}"${has[w]?"":" disabled"}>${esc(t["wk"+w])}</button>`).join("");
+  $("#slotsDays").innerHTML=days.map(d=>`<button type="button" data-day="${d.day}" aria-pressed="${d.day===P.day}"${d.times.length?"":" disabled"} aria-label="${esc(dayFmt(d.day,{weekday:"long",day:"numeric",month:"long"})+", "+(d.times.length?d.times.length+" "+t.free:t.none))}"><span>${esc(dayFmt(d.day,{weekday:"short"}))}</span><b>${esc(dayFmt(d.day,{day:"numeric"}))}</b><i></i></button>`).join("");
+  $("#slotsDate").textContent=dayFmt(P.day,{weekday:"long",day:"numeric",month:"long"});
+  $("#slotsTimes").innerHTML=cur.times.map(h=>`<button type="button" data-time="${h}" aria-pressed="${h===P.time}">${h}</button>`).join("");
+  const svc=T[lang].services.items.map(x=>x[0]);
+  $("#slotsSvc").innerHTML=[...svc,t.unsure].map((x,i)=>`<button type="button" data-svc="${i}" aria-pressed="${i===P.svc}">${esc(x)}</button>`).join("");
+  const step=$("#slotsStep"); step.hidden=!P.time; if(!P.time) return;
+  $("#slotsSum").textContent=dayFmt(P.day,{weekday:"short",day:"numeric",month:"long"})+" · "+P.time+(t.at?" "+t.at:"");
+  let msg=t.msg.replace("{date}",dayFmt(P.day,{weekday:"long",day:"numeric",month:"long"})).replace("{time}",P.time);
+  if(svc[P.svc]) msg+=t.msgSvc.replace("{svc}",svc[P.svc]);
+  $("#slotsCta").href=LINKS.whatsapp?`https://wa.me/${LINKS.whatsapp}?text=${encodeURIComponent(msg+(fromGoogleAds?" (Google)":""))}`:"#contact";
+}
+$("#slotsBox").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return; const d=b.dataset, P=slotPick; let key;
+  if(d.week!==undefined){ P.week=+d.week; P.day=P.time=null; key=`[data-week="${d.week}"]`; }
+  else if(d.day){ P.day=d.day; P.time=null; key=`[data-day="${d.day}"]`; }
+  else if(d.time){ P.time=d.time; key=`[data-time="${d.time}"]`; track("slot_select",{slot_day:P.day,slot_time:P.time}); }
+  else if(d.svc!==undefined){ P.svc=P.svc===+d.svc?null:+d.svc; key=`[data-svc="${d.svc}"]`; }
+  else return;
+  renderSlots(); const f=$("#slotsBox "+key); if(f) f.focus({preventScroll:true});
+  if(d.time) $("#slotsStep").scrollIntoView({block:"nearest"});
+});
+function loadSlots(){
+  if(/headless/i.test(navigator.userAgent)) return;      // в SEO-снимок свободные даты не попадают — они быстро устаревают
+  fetch(BASE+"slots.json",{cache:"no-cache"}).then(r=>r.ok?r.json():{}).then(j=>{ SLOTS=readSlots(j); renderSlots(); }).catch(()=>{});
+}
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden) loadSlots(); });   // вернулись на вкладку — обновляем
+
 function render(){
   const t=T[lang];
   document.documentElement.lang=lang;
@@ -368,6 +426,7 @@ function render(){
   $$("#gallery button").forEach(b=>b.setAttribute("aria-label",b.firstElementChild.dataset.label));
   wireLinks();
   renderPromo();
+  renderSlots();
   $("#nyClose").setAttribute("aria-label",t.ny.close);
 }
 /* переключатель языка — обычные ссылки на страницы языков; выбор запоминаем */
@@ -419,6 +478,7 @@ lang = LANGS.includes(qLang) ? qLang : pageLang;
 const savedLang=store.get("lang");
 if(!qLang && pageLang==="de" && (savedLang==="uk"||savedLang==="en")) location.replace(`/${savedLang}/${location.hash}`);
 render();
+loadSlots();
 $("#structure").addEventListener("toggle",e=>{ if(e.target.open) track("structure_open"); });
 if(Date.now()<NY_END && !nySeen && !/bot|crawl|spider|lighthouse|headless/i.test(navigator.userAgent)){
   if(consentBox.classList.contains("open")) nyAfterConsent=true; else openNy();

@@ -35,7 +35,7 @@
 <!--/seo-->
 <link rel="preload" href="fonts/manrope-latin-0.woff2" as="font" type="font/woff2" crossorigin="">
 <link rel="preload" href="fonts/cormorant-garamond-latin-0.woff2" as="font" type="font/woff2" crossorigin="">
-<link rel="stylesheet" href="styles.css?v=20261217d">
+<link rel="stylesheet" href="styles.css?v=20261222a">
 </head>
 <body>
 
@@ -48,6 +48,7 @@
     <nav>
       <a href="#about" data-i18n="nav.about">Über Anna</a>
       <a href="#services" data-i18n="nav.services">Leistungen</a>
+      <a href="#termine" data-i18n="nav.slots">Freie Termine</a>
       <a href="#portfolio" data-i18n="nav.portfolio">Arbeiten</a>
       <a href="#training" data-i18n="nav.training">Ausbildung</a>
       <a href="#contact" data-i18n="nav.contact">Kontakt</a>
@@ -68,6 +69,7 @@
       <p class="brand">ANNORA<span>PERMANENT</span></p>
       <h1 class="sub" data-i18n="hero.sub">Permanent Make-up &amp; professionelle Ausbildung in München</h1>
       <p class="lead" data-i18n="hero.lead">Schönheit muss nicht gleich aussehen. Permanent Make-up mit Respekt vor Ihren Gesichtszügen.</p>
+      <a class="slots-link" id="heroSlots" href="#termine" hidden=""><i></i><span id="heroSlotsText"></span></a>
       <div class="btns">
         <a class="btn solid" data-channel="whatsapp" data-intent="appointment" href="https://wa.me/4915228742115?text=Hallo%20Anna!%20Ich%20m%C3%B6chte%20einen%20Termin%20f%C3%BCr%20Permanent%20Make-up%20anfragen." target="_blank" rel="noopener noreferrer" data-live="1"><svg><use href="#i-wa"></use></svg>WhatsApp</a>
         <a class="btn" data-channel="instagram" data-intent="appointment" href="https://ig.me/m/annora_permanent" target="_blank" rel="noopener noreferrer" data-live="1"><svg><use href="#i-ig"></use></svg>Instagram</a>
@@ -115,6 +117,31 @@
     <p class="fine" data-i18n="services.combo">Bei zwei Zonen in einem Termin reduziert sich der Gesamtpreis um 50 €, bei drei Zonen um 100 €.</p>
     <p class="fine" data-i18n="services.onreq">Korrektur und Überdeckung von altem Permanent Make-up, Augenbrauen formen und färben, Wimpernlifting und -färben, Make-up und Beratung – Preis auf Anfrage.</p>
     <div class="center"><a class="btn solid" data-channel="whatsapp" data-intent="appointment" href="https://wa.me/4915228742115?text=Hallo%20Anna!%20Ich%20m%C3%B6chte%20einen%20Termin%20f%C3%BCr%20Permanent%20Make-up%20anfragen." target="_blank" rel="noopener noreferrer" data-live="1"><svg><use href="#i-wa"></use></svg><span data-i18n="cta.book">Termin anfragen</span></a></div>
+  </div>
+</section>
+
+<section class="slots" id="termine">
+  <div class="wrap">
+    <p class="eyebrow" data-i18n="slots.eyebrow">Freie Termine</p>
+    <h2 data-i18n="slots.title">Wählen Sie Ihren Termin</h2>
+    <p class="lead" data-i18n="slots.lead">Tag und Uhrzeit antippen – und direkt per WhatsApp anfragen.</p>
+    <div class="slots-box" id="slotsBox" hidden="">
+      <div class="slots-weeks" id="slotsWeeks"></div>
+      <div class="slots-days" id="slotsDays"></div>
+      <p class="slots-label"><span data-i18n="slots.time">Freie Zeiten</span> · <b id="slotsDate"></b></p>
+      <div class="slots-times" id="slotsTimes"></div>
+      <div class="slots-step" id="slotsStep" hidden="">
+        <p class="slots-label" data-i18n="slots.svc">Was möchten Sie machen?</p>
+        <div class="slots-svc" id="slotsSvc"></div>
+        <p class="slots-sum" id="slotsSum" aria-live="polite"></p>
+        <a class="btn solid" id="slotsCta" data-channel="whatsapp" data-intent="slot" href="https://wa.me/4915228742115?text=Hallo%20Anna!%20Ich%20m%C3%B6chte%20einen%20Termin%20f%C3%BCr%20Permanent%20Make-up%20anfragen." target="_blank" rel="noopener noreferrer" data-live="1"><svg><use href="#i-wa"></use></svg><span data-i18n="slots.cta">Per WhatsApp anfragen</span></a>
+        <p class="fine" data-i18n="slots.note">Ihr Termin ist fest gebucht, sobald Anna ihn in WhatsApp bestätigt.</p>
+      </div>
+    </div>
+    <div class="slots-empty" id="slotsEmpty">
+      <p data-i18n="slots.empty">Gerade sind online keine freien Termine eingetragen. Schreiben Sie Anna – sie findet eine passende Zeit für Sie.</p>
+      <a class="btn solid" data-channel="whatsapp" data-intent="appointment" href="https://wa.me/4915228742115?text=Hallo%20Anna!%20Ich%20m%C3%B6chte%20einen%20Termin%20f%C3%BCr%20Permanent%20Make-up%20anfragen." target="_blank" rel="noopener noreferrer" data-live="1"><svg><use href="#i-wa"></use></svg><span data-i18n="cta.book">Termin anfragen</span></a>
+    </div>
   </div>
 </section>
 
@@ -302,5 +329,5 @@
   <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.500 21v-7.500h2.500l.4-3h-2.900V8.600c0-.9.300-1.500 1.500-1.500h1.500V4.400A21 21 0 0 0 14.300 4.300c-2.200 0-3.700 1.300-3.700 3.800v2.400H8v3h2.600V21h2.900Z"></path></symbol>
 </svg>
 
-<script src="app.js?v=20261217c" defer=""></script>
+<script src="app.js?v=20261222a" defer=""></script>
 </body></html>
